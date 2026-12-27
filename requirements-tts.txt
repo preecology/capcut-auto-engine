@@ -1,0 +1,5 @@
+# Optional offline Vietnamese TTS & Voice Cloning (0 VND, runs locally on CPU/GPU)
+# Install only when needed: pip install -r requirements-tts.txt
+vieneu>=3.0.0
+scipy>=1.12.0
+soundfile>=0.12.1

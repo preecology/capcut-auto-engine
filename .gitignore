@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+workspace/
+_engine_backups/
+_generated_cards/
+_tts_chunks/
+*.wav
+*.mp3
+*.mp4
+*.mov
+.DS_Store
+Thumbs.db

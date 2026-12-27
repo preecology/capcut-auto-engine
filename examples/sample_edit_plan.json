@@ -1,0 +1,78 @@
+{
+  "capcut_drafts_dir": "D:/Content/CapCut Drafts",
+  "template_name": "template_chuan",
+  "draft_name": "Vlog_BoPhoVeNha_v1",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "protected_footage_dirs": [
+    "D:/Content/Raw_Footage"
+  ],
+  "generated_assets_dir": "D:/Content/CapCut_Auto_Engine/workspace/Vlog_BoPhoVeNha_v1/cards",
+  "main_video_clips": [
+    {
+      "path": "D:/Content/Raw_Footage/A_Roll_01.mp4",
+      "auto_trim_silence": true,
+      "silence_db": -35.0,
+      "min_silence_sec": 0.45,
+      "padding_sec": 0.12,
+      "volume": 1.0
+    }
+  ],
+  "broll_clips": [
+    {
+      "path": "D:/Content/Raw_Footage/B_Roll_Garden.mp4",
+      "timeline_start": 4.0,
+      "source_start": 1.0,
+      "duration": 3.5,
+      "volume": 0.0
+    }
+  ],
+  "infographic_cards": [
+    {
+      "title": "4 Lợi Thế Khi Dựng Qua CapCut PC",
+      "badge": "WORKFLOW AI",
+      "stat_value": "-75% thời gian",
+      "bullets": [
+        "Tận dụng trọn kho hiệu ứng & font Việt sẵn có",
+        "AI lo 80% việc chân tay, bạn giữ 100% cảm xúc",
+        "Chỉnh tay 5 giây, không cần render lại từ đầu"
+      ],
+      "theme": "dark_glass",
+      "timeline_start": 2.0,
+      "duration": 4.5,
+      "scale": 0.86,
+      "y": 0.25
+    }
+  ],
+  "voiceover_clips": [],
+  "bgm_clips": [
+    {
+      "path": "D:/Content/RoyaltyFree_Music/lofi_morning.mp3",
+      "timeline_start": 0.0,
+      "volume_db": -20.0,
+      "fade_in_sec": 0.8,
+      "fade_out_sec": 1.5
+    }
+  ],
+  "sfx_clips": [
+    {
+      "path": "D:/Content/RoyaltyFree_SFX/ting.wav",
+      "timeline_start": 2.0,
+      "volume_db": -8.0
+    }
+  ],
+  "text_segments": [
+    {
+      "text": "Dùng AntiGravity kết nối CapCut PC cực nhàn!",
+      "timeline_start": 0.5,
+      "duration": 3.0,
+      "size": 9.0,
+      "bold": true,
+      "color": "#FDE047",
+      "bg_color": "#0F172A",
+      "bg_alpha": 0.82,
+      "y": -0.68
+    }
+  ]
+}
