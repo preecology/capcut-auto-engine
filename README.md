@@ -58,6 +58,13 @@ Mở CapCut PC → thấy dự án **`Test_KetNoi_10s`** chạy mượt clip 10 
 | **4. Dựng dự án CapCut đa track** | `cli.py build --plan edit_plan.json` | Nhân bản `template_chuan`, dựng A-roll (cắt khoảng lặng tự động), B-roll, thẻ PNG, Voiceover, nhạc nền `-20 dB`, SFX, phụ đề SRT/Text + đồng bộ `draft_meta_info.json`. |
 | **5. Mẹo "Làm mẫu ở 00:30" (Clone Style)** | `cli.py clone-style --drafts-dir <drafts> --draft <TenDuAn> --sample-at 00:30` | Đọc trọn bộ style chữ bạn vừa chỉnh tay ở `00:30` (font, màu, viền, bóng, nền, vị trí, animation) **kèm luôn SFX (tiếng "ting") ở cùng mốc đó** rồi nhân bản đồng loạt sang các đoạn chữ / mốc thời gian còn lại. |
 | **Sao lưu / Khôi phục 1 lệnh** | `cli.py backups` / `cli.py restore --backup-dir <snap>` | Khôi phục tức thì cả dự án lẫn `root_meta_info.json` nếu lỡ tay chỉnh hư. |
+| **6. Harness QA Gate (Code before Model)** | `cli.py qa --plan edit_plan.json --facts facts.json --srt sub.srt --media final.mp4` | Chặn tự động số liệu bịa đặt ngoài `facts.json`, cảnh tĩnh icon+chữ > `20%`, sub > `20 ký tự/s` / chồng timecode, chạm Safe Zone `9:16`, audio clipping / im lặng (`-15.5 LUFS`). |
+
+### Bộ Kiểm Thử Bẫy & Benchmark (`tests/eval_harness.py`)
+```bash
+.venv/bin/python tests/eval_harness.py
+```
+Chạy 3 bài test bẫy (bịa số liệu, mâu thuẫn nội bộ `facts.json`, plan toàn cảnh tĩnh + ghi đè footage gốc) và in telemetry thời gian chạy / RAM peak.
 
 ### Tùy chọn Voice Clone 0 đồng (VieNeu-TTS)
 ```bash

@@ -1,0 +1,18 @@
+{
+  "profile_name": "default_vn_creator",
+  "tone": "gần gũi, thực chiến, ngắn gọn, không sến",
+  "sentence_words_range": [15, 30],
+  "forbidden_phrases": [
+    "siêu đỉnh cao không thể tin nổi",
+    "bật mí bí mật triệu đô",
+    "chắc chắn 100% thành công"
+  ],
+  "sample_hooks": [
+    "Đừng ngồi cắt khoảng lặng bằng tay nữa — khung code này làm gọn trong 1 lệnh.",
+    "Khung bằng code trước, model sau: đỡ tốn quota mà vẫn giữ trọn chất riêng."
+  ],
+  "caption_rules": {
+    "max_chars_per_sec": 20,
+    "min_duration_sec": 0.8
+  }
+}

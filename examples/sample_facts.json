@@ -1,0 +1,30 @@
+{
+  "project": "Demo Harness CapCut PC",
+  "allowed_numbers": [
+    "15.5",
+    "20",
+    "30",
+    "75",
+    "80",
+    "100",
+    "1080",
+    "1920"
+  ],
+  "metrics": [
+    {
+      "key": "time_saved_pct",
+      "value": 75,
+      "label": "Giảm thời gian dựng thô"
+    },
+    {
+      "key": "voice_lufs",
+      "value": -15.5,
+      "label": "Âm lượng giọng đọc chuẩn điện thoại"
+    },
+    {
+      "key": "bgm_db",
+      "value": -20,
+      "label": "Âm lượng nhạc nền"
+    }
+  ]
+}

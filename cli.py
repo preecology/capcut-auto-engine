@@ -12,6 +12,7 @@ from typing import Any
 from engine.audio_processor import process_voice_pipeline
 from engine.card_generator import generate_infographic_card
 from engine.draft_builder import build_draft_from_plan, create_smoke_test_draft
+from engine.harness_qa import run_harness_qa
 from engine.media_scanner import scan_footage_directory
 from engine.safety import (
     audit_environment,
@@ -114,6 +115,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_res = sub.add_parser("restore", help="Khôi phục dự án + root_meta_info.json từ bản sao lưu")
     p_res.add_argument("--backup-dir", required=True, type=Path, help="Đường dẫn thư mục backup cụ thể")
     p_res.add_argument("--skip-root-meta", action="store_true", help="Chỉ khôi phục thư mục dự án, giữ nguyên root_meta_info.json")
+
+    # 10. qa (Harness Gatekeeper — Code before Model)
+    p_qa = sub.add_parser("qa", help="Chạy Harness QA tự động (fact grounding, visual diversity, caption pace, safe zone 9:16, LUFS)")
+    p_qa.add_argument("--plan", type=Path, default=None, help="Đường dẫn edit_plan.json")
+    p_qa.add_argument("--facts", type=Path, default=None, help="Đường dẫn facts.json (chống bịa số liệu)")
+    p_qa.add_argument("--script", type=Path, default=None, help="File kịch bản văn bản UTF-8")
+    p_qa.add_argument("--srt", type=Path, default=None, help="File phụ đề SRT")
+    p_qa.add_argument("--media", type=Path, default=None, help="File video/audio đã xuất để đo ffprobe + LUFS")
+    p_qa.add_argument("--max-static-ratio", type=float, default=0.20, help="Tỷ lệ cảnh tĩnh icon+chữ tối đa (mặc định: 0.20)")
+    p_qa.add_argument("--max-cps", type=float, default=20.0, help="Tốc độ đọc phụ đề tối đa (ký tự/giây)")
 
     return parser
 
@@ -233,6 +244,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         _print_json(res)
         return 0
+
+    if args.command == "qa":
+        res = run_harness_qa(
+            plan_path=args.plan,
+            facts_path=args.facts,
+            script_path=args.script,
+            srt_path=args.srt,
+            media_path=args.media,
+            max_static_ratio=args.max_static_ratio,
+            max_cps=args.max_cps,
+        )
+        _print_json(res)
+        return 0 if res["status"] == "PASS" else 1
 
     parser.error(f"Lệnh không hợp lệ: {args.command}")
     return 1
